@@ -19,7 +19,7 @@ MODEL_PATH = "final_model.pkl"  # Make sure this file is in your GitHub repo
 if not os.path.exists(MODEL_PATH):
     st.error("Model file not found. Please ensure 'final_model.pkl' is in the repo.")
 
-@st.cache_data
+@st.cache_resource
 def load_artifacts():
     model = joblib.load(MODEL_PATH)
     encoders = joblib.load("label_encoders.pkl")
